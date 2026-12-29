@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import fields_for with context %}
+{% block actions %}<button class="btn pale" id="print">{{icon('print')}}Печать</button>{% endblock %}
+{% block body %}
+{% if reports|length>1 %}<div class="tabs report-tabs">{% for k,spec in reports.items() %}<a class="{{'chosen' if name==k}}" href="{{url_for('report',name=k)}}">{{spec[0]}}</a>{% endfor %}</div>{% endif %}
+<section class="pad"><form class="filters">{{fields_for(fields,values,options)}}<button class="btn">Показать</button></form></section>
+{% if rows %}
+<section><div class="pad chart">
+<h2>{{labels.get(cols[1],cols[1])}}</h2>
+{% if name=='revenue' %}
+<svg viewBox="0 0 840 185" role="img" aria-label="Динамика выручки по неделям">
+{% for n in range(5) %}<path d="M75 {{15+35*n}}h740" stroke="#e1e9f4"/><text x="66" y="{{19+35*n}}" text-anchor="end">{{(peak*(4-n)/4)|int}}</text>{% endfor %}
+{% set length=[rows|length-1,1]|max %}
+<polyline points="{% for r in rows %}{{80+730*loop.index0/length}},{{155-140*r[cols[1]]/peak}} {% endfor %}" fill="none" stroke="#2164c4" stroke-width="3"/>
+{% for r in rows %}{% set x=80+730*loop.index0/length %}<circle cx="{{x}}" cy="{{155-140*r[cols[1]]/peak}}" r="4" fill="#ff852c"><title>{{r[cols[0]]|fmt}} · {{r[cols[1]]|fmt}}</title></circle>
+{% if loop.index0 % ((rows|length/12)|round(0,'ceil')|int)==0 %}<text x="{{x}}" y="178" text-anchor="middle">{{r[cols[0]].strftime('%d.%m')}}</text>{% endif %}{% endfor %}
+</svg>
+{% elif name=='visits' %}
+{% set a=rows[0].ДоляПроцентов %}{% set b=a+rows[1].ДоляПроцентов %}
+<div class="pie-wrap"><div class="pie" style="background:{{'conic-gradient(#2563b9 0 ' ~ a ~ '%,#ff8b38 ' ~ a ~ '% ' ~ b ~ '%,#74c5e5 ' ~ b ~ '% 100%)' if rows|sum(attribute='Клиентов') else '#edf2fa'}}"></div>
+<div>{% for r in rows %}<p><i style="background:{{['#2563b9','#ff8b38','#74c5e5'][loop.index0]}}"></i>{{r.ЧастотаВизитов}} · {{r.ДоляПроцентов|fmt('ДоляПроцентов')}}%</p>{% endfor %}</div></div>
+{% else %}
+{% for r in rows %}<div class="bar-row"><span>{{r[cols[0]]}}</span><div><i style="width:{{100*r[cols[1]]/peak}}%"></i></div><b>{{r[cols[1]]|fmt(cols[1])}}</b></div>{% endfor %}
+{% endif %}
+</div>
+<div class="scroll"><table><thead><tr>{% for c in cols %}<th>{{labels.get(c,c)}}</th>{% endfor %}</tr></thead><tbody>
+{% for r in rows %}<tr>{% for c in cols %}<td>{% if name=='stock' and loop.first %}<a href="{{url_for('card',section='parts',key=r.Артикул)}}">{{r[c]}}</a>{% else %}{{r[c]|fmt(c)}}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></section>
+{% else %}<section class="empty">Нет данных для выбранных условий.</section>{% endif %}
+{% endblock %}

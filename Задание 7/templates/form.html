@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import fields_for with context %}
+{% block crumb %}<a href="{{back}}" class="crumb">{{icon('back')}} Назад</a>{% endblock %}
+{% block body %}
+<section class="pad editor">
+{% if note %}<p class="note">{{note}}</p>{% endif %}
+<form method="post">{{csrf()}}
+<div class="grid">{{fields_for(fields,values,options)}}</div>
+<div class="bottom"><button class="btn orange">{{button}}</button><a class="btn pale" href="{{back}}">Отмена</a></div>
+</form>
+</section>
+{% endblock %}

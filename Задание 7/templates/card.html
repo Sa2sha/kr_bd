@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import table with context %}
+{% block crumb %}<a class="crumb" href="{{url_for('listing',section=section)}}">{{icon('back')}}{{e.title}}</a>{% endblock %}
+{% block actions %}
+{% if g.role in e.write %}<a class="btn" href="{{url_for('edit',section=section,key=key)}}">{{icon('edit')}}Изменить</a>{% endif %}
+{% if section=='cars' %}<a class="btn orange" href="{{url_for('edit',section='orders',car=key)}}">Новый заказ</a>{% endif %}
+{% if section=='parts' and can_stock %}<a class="btn orange" href="{{url_for('receive',key=key)}}">Приход на склад</a>{% endif %}
+{% endblock %}
+{% block body %}
+<section class="pad"><dl>
+{% for f in e.fields %}<div><dt>{{'Остаток' if f.key=='Остаток' else f.label}}</dt><dd>
+{% if f.ref %}<a href="{{url_for('card',section=f.ref,key=row[f.key])}}">{{ {'clients':row.Владелец,'models':row.Марка ~ ' ' ~ row.Модель,'bodies':row.ТипКузова,'brands':row.Марка,'units':row.ЕдиницаИзмерения}[f.ref] }}</a>
+{% else %}{{row[f.key]|fmt(f.key)}}{% endif %}
+</dd></div>{% endfor %}</dl>
+</section>
+{% if section=='clients' %}<section><div class="bar"><h2>Автомобили</h2><a class="link" href="{{url_for('edit',section='cars',owner=key)}}">+ Добавить автомобиль</a></div>
+{% if cars %}{{table('cars',entities.cars,cars,false)}}{% else %}<p class="empty">Автомобилей нет</p>{% endif %}</section>{% endif %}
+{% if section in ['clients','cars'] %}<section><div class="bar"><h2>{{'История обслуживания' if section=='cars' else 'Заказы клиента и плательщика'}}</h2></div>
+{% if orders %}{{table('orders',entities.orders,orders,false)}}{% else %}<p class="empty">Заказов пока нет</p>{% endif %}</section>{% endif %}
+{% if g.role=='director' and section!='cars' %}<form method="post" action="{{url_for('delete',section=section,key=key)}}" data-confirm="Удалить запись «{{title}}»?">{{csrf()}}<button class="danger">Удалить запись</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import table with context %}
+{% block actions %}{% if g.role in e.write %}<a class="btn orange" href="{{url_for('edit',section=section)}}">{{icon('plus')}}{{'Новый заказ' if section=='orders' else 'Добавить'}}</a>{% endif %}{% endblock %}
+{% block body %}
+<section>
+<div class="tools">
+<form class="search"><div>{{icon('search')}}<input type="search" aria-label="Поиск" name="q" value="{{q}}" placeholder="{{e.hint}}" maxlength="100"></div>
+{% if status %}<input type="hidden" name="status" value="{{status}}">{% endif %}<button class="btn">Найти</button>
+{% if q %}<a href="{{url_for('listing',section=section,status=status)}}">Сбросить</a>{% endif %}</form>
+{% if section=='orders' %}<div class="tabs">{% for k,text in [('','Все'),('open','Открытые'),('closed','Закрытые')] %}<a class="{{'chosen' if status==k}}" href="{{url_for('listing',section=section,status=k,q=q)}}">{{text}}</a>{% endfor %}</div>{% endif %}
+</div>
+{% if rows %}{{table(section,e,rows,can_stock)}}{% else %}<p class="empty">{{'Ничего не найдено. Измените условия поиска.' if q or status else 'Пока нет записей.'}}</p>{% endif %}
+<footer><span>Всего записей — {{total}}</span>
+{% if pages>1 %}<div class="pages">{% for i in range(1,pages+1) if i==1 or i==pages or (i-page)|abs<=2 %}
+{% if loop.previtem is defined and i-loop.previtem>1 %}…{% endif %}<a class="{{'chosen' if page==i}}" href="{{url_for('listing',section=section,q=q,status=status,page=i)}}">{{i}}</a>{% endfor %}</div>{% endif %}</footer>
+</section>
+{% endblock %}

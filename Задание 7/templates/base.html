@@ -1,0 +1,33 @@
+{% from 'ui.html' import icon,logo,csrf,messages with context %}
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · АвтоСервис</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+<script defer src="{{url_for('static',filename='ui.js')}}"></script>
+</head><body>
+{% if g.role %}
+<aside id="nav">{{logo()}}
+<nav>
+{% for k in ['orders','clients','cars','parts','work'] if g.role in entities[k].read %}
+<a class="{{'active' if k==section}}" href="{{url_for('listing',section=k)}}">{{icon(k)}}{{entities[k].title}}</a>
+{% endfor %}
+{% set extra=['staff','brands','models','bodies','payments','units','sources'] %}
+<details {{'open' if section in extra or section=='vat'}}><summary>{{icon('catalog')}}Справочники {{icon('down')}}</summary>
+{% for k in extra if g.role in entities[k].read %}<a class="{{'active' if section==k}}" href="{{url_for('listing',section=k)}}">{{entities[k].title}}</a>{% endfor %}
+{% if g.role=='director' %}<a class="{{'active' if section=='vat'}}" href="{{url_for('vat')}}">Ставка НДС</a>{% endif %}
+</details>
+{% if reports %}<a class="{{'active' if section=='reports'}}" href="{{url_for('report',name=reports|first)}}">{{icon('reports')}}Отчёты</a>{% endif %}
+</nav>
+<div class="profile">{{icon('user')}} {{roles[g.role]}}</div>
+<form method="post" action="/logout">{{csrf()}}<button class="logout">{{icon('exit')}} Выйти</button></form>
+</aside>
+<button id="menu" aria-label="Меню">{{icon('menu')}} АвтоСервис</button>
+<main>
+{% block crumb %}{% endblock %}
+<header><h1>{{title}}</h1><div class="actions">{% block actions %}{% endblock %}</div></header>
+{{messages()}}
+{% block body %}{% endblock %}
+</main>
+{% else %}{% block guest %}{% endblock %}{% endif %}
+</body></html>

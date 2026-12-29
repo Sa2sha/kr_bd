@@ -1,0 +1,367 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="erd21-dependencies" name="Диаграммы ФЗ">
+    <mxGraphModel dx="1414" dy="785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1820" pageHeight="1240" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=30;" value="Диаграммы функциональных зависимостей" vertex="1">
+          <mxGeometry height="38" width="1750" x="28" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="28" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="order-frame" parent="order" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="order-title" parent="order" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="ЗаказНаряд" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="CWGtGWAGKymELvhJsQk6-2" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="CWGtGWAGKymELvhJsQk6-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="ИД" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="order-alt" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Номер" vertex="1">
+          <mxGeometry height="40" width="140" x="366" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="order-alt-key" edge="1" parent="order" source="order-alt" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="order-key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-0" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДАвтомобиля" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="79" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-0" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-1" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДЗаказчика" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-1" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-2" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДПлательщика" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-2" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-3" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДПринявшего" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-3" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-4" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодСпособаОплаты" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-4" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-5" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ДатаОплаты" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-5" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="order-attr-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-6" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ДатаОткрытия" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="79" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-6" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="order-attr-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-7" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ДатаЗакрытия" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-7" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="order-attr-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-8" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ПричинаОбращения" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-8" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="order-attr-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-9" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="СтавкаНДСКопия" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-9" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="order-attr-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-attr-10" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ПробегПриПриёмке" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="order-key-attr-10" edge="1" parent="order" source="order-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="order-attr-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="order-note" parent="order" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="Номер — альтернативный ключ. Копия ставки фиксируется при создании заказа." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="CWGtGWAGKymELvhJsQk6-1" parent="order" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДСтавкиНДС" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="920" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-frame" parent="vehicle" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-title" parent="vehicle" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="Автомобиль" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="ИД" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-alt" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="VIN" vertex="1">
+          <mxGeometry height="40" width="140" x="366" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-alt-key" edge="1" parent="vehicle" source="vehicle-alt" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="vehicle-key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-0" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДВладельца" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-0" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="vehicle-attr-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-1" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодМодели" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="139" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-1" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="vehicle-attr-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-2" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодТипаКузова" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-2" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="vehicle-attr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-3" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Госномер" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-3" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="vehicle-attr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-4" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ГодВыпуска" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="259" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-4" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="vehicle-attr-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-5" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Цвет" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-5" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="vehicle-attr-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-6" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="НомерДвигателя" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-6" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="vehicle-attr-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-7" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="НомерКузова" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-7" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="vehicle-attr-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-attr-8" parent="vehicle" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="НомерТехпаспорта" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-key-attr-8" edge="1" parent="vehicle" source="vehicle-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="vehicle-attr-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle-note" parent="vehicle" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="VIN альтернативный ключ автомобиля." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="work" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="28" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="work-frame" parent="work" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="work-title" parent="work" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="СтрокаРабот" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="ИД" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-0" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДЗаказНаряда" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-0" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="work-attr-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-1" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="АртикулРаботы" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-1" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="work-attr-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-2" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДМеханика" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-2" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="work-attr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-3" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="НаименованиеКопия" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-3" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="work-attr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-4" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ЦенаНормочасаКопия" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="139" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-4" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="work-attr-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-5" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Нормочасы" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-5" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="work-attr-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-attr-6" parent="work" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Скидка" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="work-key-attr-6" edge="1" parent="work" source="work-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="work-attr-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="work-note" parent="work" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="Исполнитель и реквизиты сметы указаны для конкретной строки." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="920" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-frame" parent="part-line" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-title" parent="part-line" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="СтрокаЗапчасти" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-key" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="ИД" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-alt" parent="part-line" style="ellipse;html=0;fillColor=#e6eef1;strokeColor=#657f90;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="100" width="620" x="126" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-alt-member-0" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ИДЗаказНаряда" vertex="1">
+          <mxGeometry height="36" width="170" x="160" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-alt-member-1" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="АртикулЗапчасти" vertex="1">
+          <mxGeometry height="36" width="170" x="351" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-alt-member-2" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодИсточника" vertex="1">
+          <mxGeometry height="36" width="170" x="550" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-alt-key" edge="1" parent="part-line" source="part-line-alt" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="part-line-key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-attr-0" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="НаименованиеКопия" vertex="1">
+          <mxGeometry height="34" width="244" x="40" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-key-attr-0" edge="1" parent="part-line" source="part-line-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="part-line-attr-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-attr-2" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ЦенаКопия" vertex="1">
+          <mxGeometry height="34" width="244" x="40" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-key-attr-2" edge="1" parent="part-line" source="part-line-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="part-line-attr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-attr-3" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Количество" vertex="1">
+          <mxGeometry height="34" width="244" x="574" y="179" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-key-attr-3" edge="1" parent="part-line" source="part-line-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="part-line-attr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-attr-4" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Скидка" vertex="1">
+          <mxGeometry height="34" width="244" x="574" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-key-attr-4" edge="1" parent="part-line" source="part-line-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="part-line-attr-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-line-note" parent="part-line" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="Тройка в общем овале альтернативный ключ строки." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="RQiQVVfK53wlRe4iENFa-9" parent="part-line" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="ЕдиницаИзмерения" vertex="1">
+          <mxGeometry height="34" width="244" x="574" y="259" as="geometry" />
+        </mxCell>
+        <mxCell id="RQiQVVfK53wlRe4iENFa-10" edge="1" parent="part-line" source="part-line-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="RQiQVVfK53wlRe4iENFa-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="117" as="sourcePoint" />
+            <mxPoint x="450" y="49" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="28" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="model-frame" parent="model" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="model-title" parent="model" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="Модель" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="model-key" parent="model" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="Код" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="model-alt" parent="model" style="ellipse;html=0;fillColor=#e6eef1;strokeColor=#657f90;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="100" width="424" x="224" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="model-alt-member-0" parent="model" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодМарки" vertex="1">
+          <mxGeometry height="36" width="170" x="252" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="model-alt-member-1" parent="model" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#f5f8fa;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Наименование" vertex="1">
+          <mxGeometry height="36" width="170" x="462" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="model-alt-key" edge="1" parent="model" source="model-alt" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="model-key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="model-note" parent="model" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="КодМарки и Наименование определяют код модели." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="part" parent="1" style="group;container=1;" value="" vertex="1">
+          <mxGeometry height="348" width="872" x="920" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="part-frame" parent="part" style="rounded=1;arcSize=4;html=0;fillColor=#ffffff;strokeColor=#c9d6dd;strokeWidth=1.5;connectable=0;movable=0;resizable=0;" value="" vertex="1">
+          <mxGeometry height="348" width="872" as="geometry" />
+        </mxCell>
+        <mxCell id="part-title" parent="part" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontStyle=1;fontSize=24;" value="Запчасть" vertex="1">
+          <mxGeometry height="31" width="820" x="22" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="part-key" parent="part" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#dceff0;strokeColor=#437a80;strokeWidth=2;fontSize=19;fontStyle=5;" value="Артикул" vertex="1">
+          <mxGeometry height="48" width="130" x="371" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="part-attr-0" parent="part" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="КодЕдиницыИзмерения" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="part-key-attr-0" edge="1" parent="part" source="part-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="part-attr-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-attr-1" parent="part" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Наименование" vertex="1">
+          <mxGeometry height="34" width="244" x="30" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="part-key-attr-1" edge="1" parent="part" source="part-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=1;entryY=0.5;" target="part-attr-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-attr-2" parent="part" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Цена" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="159" as="geometry" />
+        </mxCell>
+        <mxCell id="part-key-attr-2" edge="1" parent="part" source="part-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="part-attr-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-attr-3" parent="part" style="ellipse;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=center;fillColor=#ffffff;strokeColor=#657f90;strokeWidth=1.5;fontSize=18;" value="Остаток" vertex="1">
+          <mxGeometry height="34" width="244" x="598" y="199" as="geometry" />
+        </mxCell>
+        <mxCell id="part-key-attr-3" edge="1" parent="part" source="part-key" style="edgeStyle=none;rounded=0;strokeColor=#375568;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;startArrow=none;entryX=0;entryY=0.5;" target="part-attr-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="part-note" parent="part" style="text;html=0;whiteSpace=wrap;fontFamily=Arial;verticalAlign=middle;fontColor=#172c3a;align=left;fontColor=#3d5361;fontSize=17;" value="Цена и остаток относятся к карточке запчасти." vertex="1">
+          <mxGeometry height="24" width="820" x="22" y="318" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

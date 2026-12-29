@@ -1,0 +1,7 @@
+/Пароли.txt
+.venv/
+__pycache__/
+*.py[cod]
+~$*
+.env
+.env.*

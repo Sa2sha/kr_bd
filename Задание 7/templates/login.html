@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block guest %}
+<div class="login"><div class="login-box">
+<div class="art">{{logo()}}<img alt="" src="/static/car.svg"></div>
+<form method="post">{{csrf()}}<h1>Вход в систему</h1>
+{{messages()}}
+<label for="role">Роль</label><select name="role" id="role">{% for k,v in roles.items() %}<option value="{{k}}" {{'selected' if request.form.get('role')==k}}>{{v}}</option>{% endfor %}</select>
+<label for="password">Пароль</label><div class="password"><input type="password" name="password" id="password" autocomplete="current-password" placeholder="Введите пароль" required><button type="button" aria-label="Показать пароль" id="show">{{icon('eye')}}</button></div>
+<button class="btn orange">Войти {{icon('next')}}</button></form>
+</div></div>
+{% endblock %}

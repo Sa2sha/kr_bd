@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from 'ui.html' import status with context %}
+{% set opened=not row.ДатаЗакрытия %}
+{% block crumb %}<a class="crumb" href="/orders">{{icon('back')}}Заказ-наряды</a>{% endblock %}
+{% block actions %}{{status(row)}}<button class="btn pale" id="print">{{icon('print')}}Печать</button>
+{% if opened %}<a class="btn" href="{{url_for('edit',section='orders',key=key)}}">{{icon('edit')}}Изменить</a>{% endif %}{% endblock %}
+{% block body %}
+<section class="pad">
+<dl>
+<div><dt>Автомобиль</dt><dd><a href="{{url_for('card',section='cars',key=row.ИДАвтомобиля)}}">{{row.Марка}} {{row.Модель}} · {{row.Госномер}}</a><small>{{row.VIN}} · {{row.ПробегПриПриёмке}} км</small></dd></div>
+<div><dt>Заказчик</dt><dd><a href="{{url_for('card',section='clients',key=row.ИДЗаказчика)}}">{{row.Заказчик}}</a></dd></div>
+<div><dt>Плательщик</dt><dd><a href="{{url_for('card',section='clients',key=row.ИДПлательщика)}}">{{row.Плательщик}}</a></dd></div>
+<div><dt>Принял</dt><dd>{{row.Принявший}}</dd></div>
+<div><dt>Дата открытия</dt><dd>{{row.ДатаОткрытия|fmt}}</dd></div>
+<div><dt>Способ оплаты</dt><dd>{{row.СпособОплаты}}</dd></div>
+{% if not opened %}<div><dt>Оплачен</dt><dd>{{row.ДатаОплаты|fmt}}</dd></div><div><dt>Закрыт</dt><dd>{{row.ДатаЗакрытия|fmt}}</dd></div>{% endif %}
+<div class="wide"><dt>Причина обращения</dt><dd>{{row.ПричинаОбращения|fmt}}</dd></div>
+</dl></section>
+{% for kind,spec in lines.items() %}
+{% set work = kind=='labor' %}
+<section>
+<div class="bar"><h2>{{spec[0]}} <span>{{items[kind]|length}}</span></h2>
+{% if opened %}<a class="link" href="{{url_for('line',key=key,kind=kind)}}">+ {{'Добавить работу' if work else 'Добавить запчасть'}}</a>{% endif %}</div>
+{% if items[kind] %}
+<div class="scroll"><table><thead><tr><th>Название</th><th>{{'Исполнитель' if work else 'Источник'}}</th><th>{{'За нормо-час' if work else 'Цена'}}</th><th>{{'Нормо-часы' if work else 'Кол-во'}}</th><th>Скидка</th><th>Без НДС</th>{% if opened %}<th></th>{% endif %}</tr></thead>
+<tbody>{% for r in items[kind] %}<tr>
+<td>{{r.НаименованиеКопия}}<small>{{r.АртикулРаботы if work else r.АртикулЗапчасти}}</small></td>
+<td>{{r.Механик if work else r.Источник}}</td><td class="amount">{{(r.ЦенаНормочасаКопия if work else r.ЦенаКопия)|fmt}}</td>
+<td>{{r.Нормочасы|fmt('Нормочасы') if work else r.Количество ~ ' · ' ~ r.ЕдиницаИзмерения}}</td><td>{{r.Скидка|fmt('Скидка')}}%</td>
+<td class="amount">{{r.СуммаБезНДС|fmt}}</td>
+{% if opened %}{% set path=url_for('line',key=key,kind=kind,line=r.ИД) %}
+<td><div class="actions"><a href="{{path}}" class="link" title="Изменить" aria-label="Изменить строку">{{icon('edit')}}</a>
+<form method="post" action="{{path}}" data-confirm="Убрать «{{r.НаименованиеКопия}}» из заказа?">{{csrf()}}<button name="delete" value="1" class="danger" aria-label="Удалить строку" title="Удалить">×</button></form></div></td>{% endif %}
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">{{'Работ пока нет' if work else 'Запчастей пока нет'}}</p>{% endif %}
+</section>
+{% endfor %}
+<section class="pad totals"><div>Работы <b>{{row.СуммаРабот|fmt}}</b></div><div>Запчасти <b>{{row.СуммаЗапчастей|fmt}}</b></div>
+<div>Без НДС <b>{{row.СуммаБезНДС|fmt}}</b></div><div>НДС {{row.СтавкаНДС|fmt('СтавкаНДС')}}% <b>{{row.СуммаНДС|fmt}}</b></div>
+<strong>{{'К оплате' if opened else 'Оплачено'}} <span>{{row.СуммаКОплате|fmt}}</span></strong>
+{% if opened %}<a class="btn orange" href="{{url_for('pay',key=key)}}">Оплатить и закрыть</a>{% endif %}</section>
+{% endblock %}

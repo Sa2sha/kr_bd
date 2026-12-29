@@ -1,0 +1,57 @@
+{% macro icon(name) -%}
+{% set paths = {
+'orders':'M6 4h3m6 0h3a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2Zm3-2h6v5H9zM8 11h8m-8 4h6',
+'clients':'M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6',
+'cars':'M3 10l3-6h12l3 6v8H3zm0 0h18M6 14h2m8 0h2M5 18v2m14-2v2',
+'parts':'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+'work':'M14 4a6 6 0 0 0-3 7L3 19l2 2 8-8a6 6 0 0 0 7-7l-4 4-3-3 4-4z',
+'catalog':'M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v6H3zm11 0h7v6h-7z',
+'reports':'M4 20V4m0 16h17M9 16v-5m5 5V5m5 11V8',
+'exit':'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',
+'plus':'M5 12h14M12 5v14','search':'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+'next':'M9 5l7 7-7 7','back':'M19 12H5m7-7-7 7 7 7','down':'M6 9l6 6 6-6',
+'edit':'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',
+'print':'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z',
+'user':'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0',
+'menu':'M3 6h18M3 12h18M3 18h18','eye':'M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
+} %}
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{paths[name]}}"/></svg>
+{%- endmacro %}
+{% macro logo() %}<a class="brand" href="/"><svg width="40" height="36" viewBox="0 0 42 36" aria-hidden="true"><path fill="#ff892f" d="M1 30 16 5h9L10 30z"/><path fill="currentColor" d="m15 30 13-22 13 22h-9l-4-8-4 8z"/></svg>АвтоСервис</a>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="_token" value="{{session.token}}">{% endmacro %}
+{% macro status(row) %}<span class="badge {{'done' if row.ДатаЗакрытия}}">{{'Закрыт' if row.ДатаЗакрытия else 'Открыт'}}</span>{% endmacro %}
+{% macro messages() %}{% for kind,message in get_flashed_messages(with_categories=true) %}<div class="notice {{kind}}" role="alert">{{message}}</div>{% endfor %}{% endmacro %}
+{% macro fields_for(fields, values, options) %}
+{% for f in fields %}
+{% set v = values.get(f.key, f.default) %}
+<div class="field {{'wide' if f.kind=='textarea' or f.ref in ['cars','parts','work']}}">
+<label for="i{{f.key}}">{{f.label}}{% if not f.optional %}<span class="required"> *</span>{% endif %}</label>
+{% if f.ref %}
+<select name="{{f.key}}" id="i{{f.key}}" {{'required' if not f.optional}} data-source="{{f.ref}}">
+<option value="">{{'Все' if f.optional else 'Выберите из списка'}}</option>
+{% for id,label,owner in options[f.ref] %}<option value="{{id}}" data-owner="{{owner}}" {{'selected' if v|string==id}}>{{label}}</option>{% endfor %}
+</select>
+{% elif f.kind=='textarea' %}
+<textarea id="i{{f.key}}" name="{{f.key}}" maxlength="{{f.size}}" rows="3">{{v or ''}}</textarea>
+{% else %}
+<input id="i{{f.key}}" name="{{f.key}}" type="{{f.kind}}" value="{{v if v is not none else ''}}" placeholder="{{f.hint}}" {{'required' if not f.optional}}
+{% if f.size %}maxlength="{{f.size}}"{% endif %}
+{% if f.kind=='number' %}min="{{f.low}}" max="{{f.high}}" step="{{f.step}}"{% endif %}>
+{% endif %}
+</div>
+{% endfor %}
+{% endmacro %}
+{% macro table(section,e,rows,can_stock) %}
+<div class="scroll"><table class="records {{section}}"><thead><tr>{% for c in e.columns.split() %}<th>{{labels.get(c,c)}}</th>{% endfor %}<th></th></tr></thead>
+<tbody>{% for r in rows %}
+{% set target=url_for('card',section=section,key=r[e.pk]) %}
+<tr data-href="{{target}}">
+{% for c in e.columns.split() %}<td data-label="{{labels.get(c,c)}}" class="{{'amount' if c in ['СуммаКОплате','Цена','ЦенаНормочаса','Остаток']}}">
+{% if loop.first %}<a class="primary-link" href="{{target}}">{{r[c]}}</a>
+{% elif c=='Статус' %}{{status(r)}}
+{% elif c=='Автомобиль' %}{{r.Марка}} {{r.Модель}}{% if section=='orders' %}<small>{{r.Госномер}}</small>{% endif %}
+{% elif c=='Остаток' and not r[c] %}<span class="danger">0</span>
+{% else %}{{r[c]|fmt(c)}}{% endif %}</td>{% endfor %}
+<td>{% if section=='parts' and can_stock %}<a href="{{url_for('receive',key=r.Артикул)}}" class="link">+ Приход</a>{% else %}<a class="arrow" href="{{target}}" aria-label="Открыть">{{icon('next')}}</a>{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% endmacro %}
